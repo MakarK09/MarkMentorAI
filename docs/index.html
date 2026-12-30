@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!--
+  offline_landing/index.html: the download page for Business Marker.
+  Plain HTML, CSS and JavaScript: double-click it to open, no server needed.
+  To change links, dates, times or checksums, edit CONFIG just below.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Business Marker</title>
+<meta name="description" content="Download Business Marker, the free app that marks Cambridge Business answers on your own computer. A few simple steps, no coding.">
+<link rel="icon" href="logo_icon.svg" type="image/svg+xml">
+<script>
+/* ===== EDIT HERE WHEN SOMETHING CHANGES ================================== */
+const CONFIG = {
+  version: "Latest version",
+  released: "Updated December 2026",
+  links: {
+    zip:     "https://github.com/MakarK09/Business-AI-tool/archive/refs/heads/main.zip",
+    tar:     "https://github.com/MakarK09/Business-AI-tool/archive/refs/heads/main.tar.gz",
+    repo:    "https://github.com/MakarK09/Business-AI-tool",
+    readme:  "https://github.com/MakarK09/Business-AI-tool#readme",
+    changes: "https://github.com/MakarK09/Business-AI-tool/commits/main",
+    issues:  "https://github.com/MakarK09/Business-AI-tool/issues",
+    ollamaMac:     "https://ollama.com/download/Ollama.dmg",
+    ollamaWindows: "https://ollama.com/download/OllamaSetup.exe",
+  },
+  // Minutes at about 50 Mbps. slow = the total at about 10 Mbps.
+  // Mac downloads about 3 GB in all; Windows and Linux about 5 GB.
+  minutes: {
+    mac:     { total: 15, slow: "45 minutes",        steps: [4, 1, 1, 2, 7] },
+    windows: { total: 25, slow: "1 hour 15 minutes", steps: [10, 1, 14] },
+    linux:   { total: 25, slow: "1 hour 15 minutes", steps: [10, 1, 14] },
+  },
+  // Add { file, hash } here once you publish fixed release files. The checksum
+  // table stays hidden while this is empty: GitHub rebuilds the ZIP after every
+  // change, so a hash of it would soon be wrong.
+  checksums: [],
+};
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117; --card: #161b22; --raised: #1c232c; --line: #30363d;
+  --text: #e8eeec; --muted: #a3b0ad;
+  --gold: #D9B23F; --gold-hi: #E8C765; --ink: #0B362D;   /* the app's gold and dark green */
+  --green: #124C3D; --mint: #7fd1b0; --amber: #e3a94a;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; interpolate-size: allow-keywords; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; font-size: 1.03rem;
+       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+h2 { font-size: 1.75rem; }
+a { color: var(--mint); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: .3rem; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+.muted { color: var(--muted); }
+section { padding-top: 5rem; }
+
+/* navbar */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 1.6rem; min-height: 4.25rem; }
+.nav img { display: block; width: 200px; height: 40px; }
+.nav .brand { margin-right: auto; }
+.nav .link { color: var(--muted); font-size: .94rem; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.nav .link:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .55rem 1.15rem;
+       border: 1px solid #4a545e; border-radius: .6rem; background: transparent; color: var(--text); font-weight: 650; text-decoration: none;
+       transition: background .18s, border-color .18s, transform .06s; }
+.btn:hover { background: var(--raised); border-color: var(--mint); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn.primary:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
+.btn.pill { min-height: 2.4rem; padding: .3rem 1.05rem; border-radius: 99px; font-size: .92rem; white-space: nowrap; }
+.btn svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
+/* hero */
+.hero { text-align: center; padding: 4.5rem 0 2.75rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.03em; }
+.hero .lead { max-width: 41rem; margin: 1.1rem auto 0; color: var(--muted); font-size: 1.15rem; text-wrap: balance; }
+.version { display: inline-block; margin-top: 1.4rem; padding: .25rem .85rem; border: 1px solid var(--line); border-radius: 99px;
+           font: .82rem var(--mono); color: var(--muted); }
+.notice { max-width: 41rem; margin: 1.5rem auto 0; padding: .85rem 1.1rem; border: 1px solid var(--amber); border-radius: .7rem; }
+
+/* OS cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .9rem; padding: 1.5rem; }
+.os-card { display: flex; flex-direction: column; text-align: center; }
+.os-card > svg { width: 2.6rem; height: 2.6rem; margin: 0 auto .8rem; }
+.os-card h3 { font-size: 1.3rem; }
+.os-card .here { min-height: 1.6rem; color: var(--mint); font-size: .9rem; font-weight: 600; }
+.os-card .btn { width: 100%; margin: .6rem 0 .9rem; }
+.os-card p { color: var(--muted); font-size: .92rem; }
+.os-card p strong { color: var(--text); }
+.os-card.current { border-color: var(--gold); box-shadow: 0 0 34px -10px rgba(217,178,63,.5); }
+
+/* expandable rows */
+details { background: var(--card); border: 1px solid var(--line); border-radius: .8rem; }
+details + details { margin-top: .6rem; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; cursor: pointer; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: .55rem; height: .55rem; flex: none; border: solid var(--muted); border-width: 0 2px 2px 0;
+                 transform: rotate(45deg); transition: transform .2s; margin-top: -.3rem; }
+details[open] > summary::after { transform: rotate(-135deg); margin-top: .3rem; }
+summary:hover { color: var(--mint); }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .25s ease, content-visibility .25s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+.inside { padding: 0 1.25rem 1.25rem; color: var(--muted); }
+.inside > * + * { margin-top: .7rem; }
+#all { margin-top: 1rem; }
+.matrix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.matrix h3 { color: var(--text); font-size: 1.05rem; margin-bottom: .5rem; }
+.matrix ul { list-style: none; }
+.matrix li { padding: .4rem 0; border-top: 1px solid var(--line); font-size: .94rem; }
+
+/* install guide */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 1.3rem 1.5rem;
+         background: var(--green); border-radius: .9rem; }
+.facts dt { color: #cfe3da; font-size: .92rem; }
+.facts dd { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.tabs { display: flex; gap: .3rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: .75rem 1.15rem; color: var(--muted); font-weight: 650; transition: color .18s, border-color .18s; }
+.tabs button:hover { color: var(--text); }
+.tabs [aria-selected="true"] { color: var(--text); border-color: var(--gold); }
+.panel { animation: show .25s ease-out; }
+@keyframes show { from { opacity: 0; transform: translateY(6px); } }
+.steps { list-style: none; }
+.steps > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); gap: 1rem 3rem; align-items: start; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
+.step-top { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
+.step-top h3 { font-size: 1.35rem; }
+.n { width: 2.3rem; height: 2.3rem; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); font-weight: 800; transition: background .2s; }
+.done .n { background: var(--mint); }
+.time { padding: .12rem .65rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .86rem; }
+.why { margin-top: .8rem; color: var(--muted); }
+.todo { margin: .9rem 0 0 1.25rem; }
+.todo li { padding: .22rem 0 .22rem .3rem; }
+.todo li::marker { color: var(--gold); font-weight: 700; }
+.steps .btn { margin-top: 1rem; }
+.tick { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.1rem; min-height: 2.5rem; color: var(--muted); cursor: pointer; }
+.tick input { width: 1.25rem; height: 1.25rem; accent-color: var(--mint); }
+.done .tick { color: var(--mint); font-weight: 600; }
+.tip { margin-top: 1.1rem; padding: 1rem 1.15rem; background: rgba(227,169,74,.09); border: 1px solid rgba(227,169,74,.45); border-radius: .7rem; font-size: .97rem; }
+.tip strong { color: var(--amber); }
+.tip ol { margin: .4rem 0 0 1.2rem; }
+kbd { padding: .08rem .4rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: .3rem; background: var(--raised); font: .85em var(--mono); white-space: nowrap; }
+
+/* pictures of what the student will see */
+figure { margin: 0; }
+figcaption { margin-top: .6rem; color: var(--muted); font-size: .88rem; }
+.window { border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: var(--card); font-size: .9rem; }
+.bar { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; background: var(--raised); color: var(--muted); font-size: .82rem; }
+.bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #4a545e; }
+.bar span { margin-left: .4rem; }
+.window ul { list-style: none; padding: .5rem; }
+.window li { padding: .38rem .7rem; border-radius: .4rem; color: var(--muted); }
+.window li.pick { background: var(--green); color: #fff; font-weight: 650; outline: 2px solid var(--gold); display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.pick em { font-style: normal; color: var(--gold-hi); font-size: .84rem; }
+.window pre { margin: 0; padding: .9rem 1rem; font: .78rem/1.75 var(--mono); color: #cfe3da; white-space: pre-wrap; }
+.window + .window { margin-top: .9rem; }
+.dialog { padding: 1.2rem; text-align: center; }
+.window p { margin-top: .35rem; color: var(--muted); }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
+.choices span { padding: .35rem 1rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--muted); }
+.choices .press { background: var(--green); border-color: var(--green); color: #fff; font-weight: 650; outline: 2px solid var(--gold); }
+.settings { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); }
+.settings > div { padding: 1rem; border-left: 1px solid var(--line); }
+.settings .choices { justify-content: flex-start; }
+
+.finish { margin-top: 2rem; padding: 1.4rem 1.5rem; border: 1px solid var(--mint); border-radius: .9rem; }
+.finish h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+.panel > details { margin-top: 1rem; }
+.cmd { display: flex; background: #090c10; border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; }
+.cmd pre { flex: 1; min-width: 0; margin: 0; padding: .8rem 1rem; overflow-x: auto; font: .86rem/1.7 var(--mono); color: var(--text); }
+.copy { flex: none; width: 5.5rem; border: 0; border-left: 1px solid var(--line); background: var(--raised); color: var(--mint); font-size: .88rem; font-weight: 650; }
+.copy:hover { background: var(--green); color: #fff; }
+.copy:focus-visible { outline-offset: -4px; }
+.steps .cmd { margin-top: .5rem; }
+
+/* features, more ways, help */
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; margin-top: 1.6rem; }
+.list dt { font-weight: 650; font-size: 1.08rem; }
+.list dd { color: var(--muted); }
+section > .cards, .faq { margin-top: 1.5rem; }
+.card h3 + p { margin-top: .4rem; }
+.more .card { display: flex; flex-direction: column; }
+.more h3 { font-size: 1.12rem; }
+.more .card a { margin-top: auto; padding-top: .9rem; }
+.more .card p { color: var(--muted); font-size: .96rem; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+td { padding: .5rem 0; border-top: 1px solid var(--line); font-family: var(--mono); overflow-wrap: anywhere; }
+td .copy { border: 0; border-radius: .4rem; padding: .3rem; }
+footer { margin-top: 5rem; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; padding-block: 1.75rem; color: var(--muted); font-size: .92rem; }
+footer span { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .cards, .steps > li { grid-template-columns: minmax(0, 1fr); }
+  .nav .link { display: none; }
+  .steps figure { max-width: 30rem; }
+}
+@media (max-width: 620px) {
+  .matrix, .facts, .list { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .hero { padding: 3rem 0 2rem; }
+  section { padding-top: 3.75rem; }
+  .nav .wrap { gap: .75rem; }
+  .nav .brand { width: 40px; overflow: hidden; }
+  .tabs button { flex: 1; padding-inline: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo_dark.svg" alt="Business Marker" width="200" height="40"></a>
+    <a class="link" href="#install">How to install</a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#help">Help</a>
+    <a class="link" data-link="changes">What's new</a>
+    <a class="btn primary pill" id="nav-cta" href="#downloads">Choose your computer</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>Download Business Marker</h1>
+    <p class="lead">Get your Cambridge Business answers marked against real mark schemes, free, on your own computer.
+      Setup is a few simple steps with no coding<span id="hero-time"></span>.</p>
+    <span class="version" id="version"></span>
+    <p class="notice" id="phone" hidden>You seem to be on a phone or tablet. Business Marker needs a laptop or desktop computer, so open this page there.</p>
+  </div>
+
+  <div class="cards" id="downloads">
+    <article class="card os-card" data-os="windows">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>
+      <h3>Windows</h3><div class="here"></div>
+      <a class="btn" data-get="windows">Download for Windows</a>
+      <p><strong data-total="windows"></strong> to set up</p>
+      <p>Windows 10 or 11</p>
+    </article>
+    <article class="card os-card" data-os="mac">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      <h3>Mac</h3><div class="here"></div>
+      <a class="btn" data-get="mac">Download for Mac</a>
+      <p><strong data-total="mac"></strong> to set up</p>
+      <p>macOS 14 or newer</p>
+    </article>
+    <article class="card os-card" data-os="linux">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5c-3 0-4.4 2.2-4.4 5 0 3-3.6 5.6-3.6 10 0 3.6 3.4 5.5 8 5.5s8-1.9 8-5.5c0-4.4-3.6-7-3.6-10 0-2.800-1.400-5-4.400-5z"/><ellipse cx="12" cy="15.700" rx="4.500" ry="5" fill="#161b22"/><circle cx="10.300" cy="6.300" r="1" fill="#161b22"/><circle cx="13.700" cy="6.300" r="1" fill="#161b22"/><path fill="#D9B23F" d="M10 8.600h4L12 10.800z"/></svg>
+      <h3>Linux</h3><div class="here"></div>
+      <a class="btn" data-get="linux">Download for Linux</a>
+      <p><strong data-total="linux"></strong> to set up</p>
+      <p>Ubuntu, Debian, Fedora and others</p>
+    </article>
+  </div>
+
+  <details id="all">
+    <summary>All downloads and what your computer needs</summary>
+    <div class="inside">
+      <p>Every system uses the same small download (about 4 MB). It contains a start file for each one.</p>
+      <div class="matrix">
+        <div><h3>Windows</h3><ul><li><a data-link="zip">ZIP file</a></li><li>Windows 10 or 11</li><li>8 GB of memory</li><li>15 GB of free space</li></ul></div>
+        <div><h3>Mac</h3><ul><li><a data-link="zip">ZIP file</a></li><li>macOS 14 (Sonoma) or newer</li><li>8 GB of memory</li><li>10 GB of free space</li></ul></div>
+        <div><h3>Linux</h3><ul><li><a data-link="zip">ZIP file</a> or <a data-link="tar">.tar.gz file</a></li><li>A 64-bit desktop system</li><li>8 GB of memory</li><li>15 GB of free space</li></ul></div>
+      </div>
+    </div>
+  </details>
+
+  <section id="install">
+    <h2>How to install it</h2>
+    <p class="muted">Follow the steps in order and tick each one off. You can't break anything, and you can stop and carry on later.</p>
+    <dl class="facts">
+      <div><dt>Total time</dt><dd id="fact-total"></dd></div>
+      <div><dt>Time you're actually busy</dt><dd>About 5 minutes</dd></div>
+      <div><dt>On slow internet</dt><dd id="fact-slow"></dd></div>
+    </dl>
+
+    <div class="tabs" role="tablist" aria-label="Your computer">
+      <button role="tab" id="tab-windows" aria-controls="panel-windows" data-tab="windows">Windows</button>
+      <button role="tab" id="tab-mac" aria-controls="panel-mac" data-tab="mac">Mac</button>
+      <button role="tab" id="tab-linux" aria-controls="panel-linux" data-tab="linux">Linux</button>
+    </div>
+
+    <!-- ===== WINDOWS ===== -->
+    <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows">
+      <ol class="steps">
+        <li><div>
+          <div class="step-top"><span class="n">1</span><h3>Install Ollama</h3><span class="time"></span></div>
+          <p class="why">Ollama is a free app that runs the AI on your computer. Business Marker needs it to mark your answers.</p>
+          <a class="btn" data-link="ollamaWindows">Download Ollama for Windows</a>
+          <ol class="todo">
+            <li>Wait for the download. It is big (about 2 GB).</li>
+            <li>Open your <b>Downloads</b> folder and double-click <b>OllamaSetup</b>.</li>
+            <li>Click <b>Install</b> and wait for it to finish.</li>
+          </ol>
+          <p class="why">If Ollama opens a chat window or asks you to sign in, just close it. You don't need an account.</p>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">2</span><h3>Download and unzip Business Marker</h3><span class="time"></span></div>
+          <p class="why">It arrives as a ZIP file: a folder squeezed into one file. You need to unzip it before it works.</p>
+          <a class="btn" data-link="zip">Download Business Marker</a>
+          <p class="why">Already clicked the download button at the top? Then you have it, so skip this button.</p>
+          <ol class="todo">
+            <li>Open your <b>Downloads</b> folder.</li>
+            <li>Right-click <b>Business-AI-tool-main</b> and choose <b>Extract All</b>.</li>
+            <li>Click <b>Extract</b>. A new folder opens.</li>
+          </ol>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">3</span><h3>Double-click the start file</h3><span class="time"></span></div>
+          <p class="why">This sets everything up for you, then opens the app.</p>
+          <ol class="todo">
+            <li>In the new folder, open <b>Business-AI-tool-main</b>.</li>
+            <li>Double-click <b>Start on Windows</b>.</li>
+            <li>A window with text appears. That's normal. Leave it open and take a break while it downloads.</li>
+            <li>Business Marker opens in your web browser. Create an account and mark your first answer.</li>
+          </ol>
+          <div class="tip"><strong>If Windows says “Windows protected your PC”</strong><br>Windows shows this for files it doesn't recognise. Click <b>More info</b>, then <b>Run anyway</b>. If you see “Open File - Security Warning”, click <b>Run</b>.</div>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div>
+        <figure data-picture="Start on Windows"></figure></li>
+      </ol>
+      <div class="finish"><h3>Next time takes a few seconds</h3><p>Double-click <b>Start on Windows</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
+      <details><summary>I'm comfortable with commands</summary><div class="inside"><p>With Git and Ollama installed, run this in PowerShell:</p>
+        <div class="cmd"><pre>git clone https://github.com/MakarK09/Business-AI-tool.git
+cd Business-AI-tool
+&amp; ".\Start on Windows.bat"</pre><button class="copy">Copy</button></div></div></details>
+    </div>
+
+    <!-- ===== MAC ===== -->
+    <div class="panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+      <ol class="steps">
+        <li><div>
+          <div class="step-top"><span class="n">1</span><h3>Install Ollama</h3><span class="time"></span></div>
+          <p class="why">Ollama is a free app that runs the AI on your computer. Business Marker needs it to mark your answers.</p>
+          <a class="btn" data-link="ollamaMac">Download Ollama for Mac</a>
+          <ol class="todo">
+            <li>Open your <b>Downloads</b> folder and double-click <b>Ollama.dmg</b>.</li>
+            <li>Drag the Ollama icon onto the <b>Applications</b> folder.</li>
+            <li>Open <b>Applications</b> and double-click <b>Ollama</b>. If your Mac asks, click <b>Open</b>.</li>
+          </ol>
+          <p class="why">If Ollama opens a chat window or asks you to sign in, just close it. You don't need an account.</p>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">2</span><h3>Download and unzip Business Marker</h3><span class="time"></span></div>
+          <p class="why">It arrives as a ZIP file: a folder squeezed into one file.</p>
+          <a class="btn" data-link="zip">Download Business Marker</a>
+          <p class="why">Already clicked the download button at the top? Then you have it, so skip this button.</p>
+          <ol class="todo">
+            <li>Open your <b>Downloads</b> folder.</li>
+            <li>Look for a folder called <b>Business-AI-tool-main</b>. Safari often unzips it for you.</li>
+            <li>If you only see a ZIP file, double-click it and the folder appears.</li>
+          </ol>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">3</span><h3>Try to open the start file</h3><span class="time"></span></div>
+          <p class="why">Your Mac will block the file the first time. This is expected, and you'll allow it in the next step.</p>
+          <ol class="todo">
+            <li>In your <b>Downloads</b> folder, double-click the <b>Business-AI-tool-main</b> folder to open it.</li>
+            <li>Double-click the file called <b>Start on Mac</b>.</li>
+            <li>A message says the file was not opened. Click <b>Done</b>. Don't click “Move to Trash”.</li>
+          </ol>
+          <p class="why">No message, and a window with text opened instead? Your Mac allowed it already. Skip to step 5.</p>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div>
+        <figure>
+          <div class="window"><div class="bar"><i></i><i></i><i></i><span>Business-AI-tool-main</span></div>
+            <ul><li>curicullum</li><li>src</li><li>README</li><li class="pick">Start on Mac<em>Double-click this</em></li></ul></div>
+          <div class="window dialog"><b>“Start on Mac.command” Not Opened</b>
+            <p>Apple could not verify that this file is free of malware.</p>
+            <div class="choices"><span class="press">Done</span><span>Move to Trash</span></div></div>
+          <figcaption>The file to double-click, then the message you'll see. The words may differ a little on your Mac.</figcaption>
+        </figure></li>
+        <li><div>
+          <div class="step-top"><span class="n">4</span><h3>Allow the file</h3><span class="time"></span></div>
+          <p class="why">Macs block files that don't come from the App Store until you say they're OK. You only do this once.</p>
+          <ol class="todo">
+            <li>Click the <b>Apple logo</b> in the top-left corner of your screen.</li>
+            <li>Click <b>System Settings</b>.</li>
+            <li>In the list on the left, scroll down and click <b>Privacy &amp; Security</b>.</li>
+            <li>On the right, scroll down until you see <b>Start on Mac</b>.</li>
+            <li>Click <b>Open Anyway</b> next to it.</li>
+            <li>If a message appears, click <b>Open Anyway</b> again.</li>
+            <li>Type the password you use to unlock your Mac, or use Touch ID.</li>
+          </ol>
+          <p class="why">Can't see “Open Anyway”? Do step 3 again, then come straight back here. The button only appears for about an hour after your Mac blocks the file.</p>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div>
+        <figure>
+          <div class="window"><div class="bar"><i></i><i></i><i></i><span>System Settings</span></div>
+            <div class="settings"><ul><li>General</li><li>Accessibility</li><li class="pick">Privacy &amp; Security</li></ul>
+              <div><b>Security</b><p>“Start on Mac.command” was blocked to protect your Mac.</p>
+                <div class="choices"><span class="press">Open Anyway</span></div></div></div></div>
+          <figcaption>Where to find the button in System Settings.</figcaption>
+        </figure></li>
+        <li><div>
+          <div class="step-top"><span class="n">5</span><h3>Wait while it sets itself up</h3><span class="time"></span></div>
+          <p class="why">A window with text opens by itself. You don't need to type anything in it.</p>
+          <ol class="todo">
+            <li>If the window doesn't open, double-click <b>Start on Mac</b> again.</li>
+            <li>If your Mac asks to let “Terminal” use your Downloads folder, click <b>Allow</b>. Terminal is the window with text.</li>
+            <li>Leave the window open and take a break. It's downloading the AI.</li>
+            <li>When it's ready, Business Marker opens in your web browser.</li>
+            <li>Click <b>Get started, free</b> and create your account.</li>
+          </ol>
+          <p class="why">Keep the window with text open while you use the app. Closing it stops the app.</p>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div>
+        <figure>
+          <div class="window"><div class="bar"><i></i><i></i><i></i><span>The window with text</span></div>
+            <pre>BUSINESS MARKER
+Keep this window open while you use the app.
+
+[1 of 3] Ollama is ready.
+[2 of 3] The app is ready.
+[3 of 3] Downloading the AI model...</pre></div>
+          <figcaption>It's working if you see this. When all three lines say “ready”, the app opens.</figcaption>
+        </figure></li>
+      </ol>
+      <div class="finish"><h3>Next time takes a few seconds</h3><p>Double-click <b>Start on Mac</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
+      <details><summary>I'm comfortable with commands</summary><div class="inside"><p>With Git and Ollama installed, run this in Terminal:</p>
+        <div class="cmd"><pre>git clone https://github.com/MakarK09/Business-AI-tool.git
+cd Business-AI-tool
+"./Start on Mac.command"</pre><button class="copy">Copy</button></div></div></details>
+    </div>
+
+    <!-- ===== LINUX ===== -->
+    <div class="panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux">
+      <ol class="steps">
+        <li><div>
+          <div class="step-top"><span class="n">1</span><h3>Install Ollama</h3><span class="time"></span></div>
+          <p class="why">Ollama is a free app that runs the AI on your computer. On Linux you install it by pasting one line into the Terminal, an app where you type instructions instead of clicking.</p>
+          <ol class="todo">
+            <li>Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>T</kbd> to open the Terminal, or search for “Terminal” in your apps.</li>
+            <li>Copy this line:
+              <div class="cmd"><pre>curl -fsSL https://ollama.com/install.sh | sh</pre><button class="copy">Copy</button></div></li>
+            <li>Paste it with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>V</kbd> and press <kbd>Enter</kbd>.</li>
+            <li>Type your password if asked. Nothing shows while you type; that's normal.</li>
+          </ol>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">2</span><h3>Download and unzip Business Marker</h3><span class="time"></span></div>
+          <p class="why">It arrives as a ZIP file: a folder squeezed into one file.</p>
+          <a class="btn" data-link="zip">Download Business Marker</a>
+          <p class="why">Already clicked the download button at the top? Then you have it, so skip this button.</p>
+          <ol class="todo"><li>Open your <b>Downloads</b> folder.</li><li>Right-click the ZIP file and choose <b>Extract</b> or <b>Extract Here</b>.</li></ol>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div></li>
+        <li><div>
+          <div class="step-top"><span class="n">3</span><h3>Run the start file</h3><span class="time"></span></div>
+          <p class="why">This sets everything up for you, then opens the app.</p>
+          <ol class="todo">
+            <li>Open the <b>Business-AI-tool-main</b> folder.</li>
+            <li>Right-click <b>Start on Linux.sh</b> and choose <b>Run as a Program</b>.</li>
+            <li>A window with text appears. Leave it open while it downloads.</li>
+            <li>Business Marker opens in your web browser. Create an account and mark your first answer.</li>
+          </ol>
+          <div class="tip"><strong>If you don't see “Run as a Program”</strong><br>Right-click an empty part of the folder and choose <b>Open in Terminal</b>. Then paste this and press <kbd>Enter</kbd>:
+            <div class="cmd"><pre>bash "Start on Linux.sh"</pre><button class="copy">Copy</button></div></div>
+          <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
+        </div>
+        <figure data-picture="Start on Linux.sh"></figure></li>
+      </ol>
+      <div class="finish"><h3>Next time takes a few seconds</h3><p>Run <b>Start on Linux.sh</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2>Questions and problems</h2>
+    <div class="faq">
+      <details><summary>What is the window with text?</summary><div class="inside"><p>It's called a terminal. It shows what your computer is doing while Business Marker sets up and runs. You don't need to type anything in it. Keep it open while you use the app.</p></div></details>
+      <details><summary>It looks stuck. Is it broken?</summary><div class="inside"><p>Probably not. The AI model is about 2.5 GB, so it can take a while, especially on slow internet. If it says STOPPED, read the line next to it: it tells you what to do. Double-clicking the start file again is always safe.</p></div></details>
+      <details><summary>The app didn't open in my browser</summary><div class="inside"><p>If the window with text says the app is ready, open your browser and go to <a href="http://localhost:8501">localhost:8501</a>. That address only works on your own computer while the app is running.</p></div></details>
+      <details><summary>Marking is slow. Is that normal?</summary><div class="inside"><p>Yes. Your own computer does the work, so one answer can take a few minutes on a laptop. Closing other apps helps.</p></div></details>
+      <details><summary>Do I need internet or have to pay?</summary><div class="inside"><p>It's free. You need internet for the setup. After that, marking works offline.</p></div></details>
+      <details><summary>How do I remove it?</summary><div class="inside"><p>Delete the Business-AI-tool-main folder. This also deletes your account and marked answers. Then uninstall Ollama like any other app.</p></div></details>
+      <details><summary>I'm still stuck</summary><div class="inside"><p>Copy the text from the window, then <a data-link="issues">report the problem on GitHub</a> (you need a free GitHub account). Check for personal details first, because reports can be public.</p></div></details>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What you can do with it</h2>
+    <dl class="list">
+      <div><dt>See why you got your mark</dt><dd>The marks you earned, the words that earned them, and what was missing.</dd></div>
+      <div><dt>Read a full-mark answer</dt><dd>A suggested answer built from the mark scheme's own content.</dd></div>
+      <div><dt>Find your weakest skill</dt><dd>Knowledge, Application, Analysis and Evaluation (AO1 to AO4) are scored separately.</dd></div>
+      <div><dt>Track your progress</dt><dd>Your scores over time and the topics that keep coming up.</dd></div>
+      <div><dt>Learn key terms</dt><dd>Business vocabulary flashcards are built in.</dd></div>
+      <div><dt>Keep your work private</dt><dd>By default, your answers and account stay on your computer.</dd></div>
+    </dl>
+  </section>
+
+  <section class="more">
+    <h2>More ways to use Business Marker</h2>
+    <p class="muted">These are optional and need some technical experience.</p>
+    <div class="cards">
+      <article class="card"><h3>Use a stronger AI model</h3><p>With 16 GB of memory or more, a bigger free model can mark more accurately.</p><a data-link="readme">See the model settings</a></article>
+      <article class="card"><h3>Use Claude instead</h3><p>Claude marks faster and more accurately, but you pay for what you use and answers are sent online.</p><a data-link="readme">See the Claude setup</a></article>
+      <article class="card"><h3>Explore the source code</h3><p>See how it works or add your own past papers and mark schemes.</p><a data-link="repo">Open on GitHub</a></article>
+    </div>
+    <details id="checksums" hidden style="margin-top:1rem"><summary>See SHA-256 hashes</summary><div class="inside"><p>Use these to check that a file downloaded correctly.</p><table><tbody></tbody></table></div></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Business Marker</span>
+  <a data-link="repo">Source code</a><a data-link="readme">Documentation</a><a data-link="issues">Report a problem</a>
+</div></footer>
+
+<script>
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const NAMES = { windows: "Windows", mac: "Mac", linux: "Linux" };
+const about = n => `About ${n} minute${n === 1 ? "" : "s"}`;
+
+// --- fill in everything that comes from CONFIG ---
+$("#version").textContent = `${CONFIG.version} · ${CONFIG.released}`;
+$$("[data-link]").forEach(a => { a.href = CONFIG.links[a.dataset.link]; });
+$$("[data-total]").forEach(e => { e.textContent = about(CONFIG.minutes[e.dataset.total].total); });
+for (const os in NAMES) {
+  $$(`#panel-${os} .time`).forEach((e, i, all) => {
+    e.textContent = about(CONFIG.minutes[os].steps[i]) + (i === all.length - 1 ? ", mostly waiting" : "");
+  });
+}
+$$("[data-picture]").forEach(fig => {
+  const file = fig.dataset.picture;
+  fig.innerHTML = `
+    <div class="window"><div class="bar"><i></i><i></i><i></i><span>Business-AI-tool-main</span></div>
+      <ul><li>curicullum</li><li>src</li><li>README</li><li class="pick">${file}<em>Open this one</em></li></ul></div>
+    <div class="window"><div class="bar"><i></i><i></i><i></i><span>The window with text</span></div>
+      <pre>BUSINESS MARKER
+Keep this window open while you use the app.
+
+[1 of 3] Ollama is ready.
+[2 of 3] The app is ready.
+[3 of 3] Downloading the AI model (about 2.5 GB).
+         This happens once...</pre></div>
+    <figcaption>What you'll see: the start file in the folder, then the setup window.</figcaption>`;
+});
+if (CONFIG.checksums.length) {
+  $("#checksums").hidden = false;
+  CONFIG.checksums.forEach(({ file, hash }) => {
+    const row = $("#checksums tbody").insertRow();
+    row.insertCell().textContent = file;
+    const cell = row.insertCell(); cell.textContent = hash; cell.dataset.copy = hash;
+    row.insertCell().innerHTML = '<button class="copy">Copy</button>';
+  });
+}
+
+// --- which computer is this? (null = phone, tablet or unknown) ---
+function detectOS() {
+  const ua = navigator.userAgent;
+  const isTablet = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  if (/Android|iPhone|iPad|iPod/.test(ua) || isTablet) { $("#phone").hidden = false; return null; }
+  if (/Windows/.test(ua)) return "windows";
+  if (/Macintosh/.test(ua)) return "mac";
+  return /Linux/.test(ua) ? "linux" : null;
+}
+
+// --- tabs ---
+function showTab(os) {
+  $$("[data-tab]").forEach(tab => {
+    const on = tab.dataset.tab === os;
+    tab.setAttribute("aria-selected", on);
+    tab.tabIndex = on ? 0 : -1;
+    $(`#panel-${tab.dataset.tab}`).hidden = !on;
+  });
+  $("#fact-total").textContent = about(CONFIG.minutes[os].total);
+  $("#fact-slow").textContent = `Up to ${CONFIG.minutes[os].slow}`;
+}
+$$("[data-tab]").forEach((tab, i, tabs) => {
+  tab.addEventListener("click", () => showTab(tab.dataset.tab));
+  tab.addEventListener("keydown", e => {
+    const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!move) return;
+    const next = tabs[(i + move + tabs.length) % tabs.length];
+    showTab(next.dataset.tab); next.focus();
+  });
+});
+
+// --- download buttons: start the download, then show the matching steps ---
+function wireDownload(link, os) {
+  link.href = CONFIG.links.zip;
+  link.addEventListener("click", () => {
+    showTab(os);
+    setTimeout(() => $("#install").scrollIntoView(), 400);
+  });
+}
+$$("[data-get]").forEach(a => wireDownload(a, a.dataset.get));
+
+const os = detectOS();
+showTab(os || "windows");
+if (os) {
+  const card = $(`[data-os="${os}"]`);
+  card.classList.add("current");
+  $(".here", card).textContent = "(this computer)";
+  $(".btn", card).classList.add("primary");
+  $("#nav-cta").textContent = `Download for ${NAMES[os]}`;
+  wireDownload($("#nav-cta"), os);
+  $("#hero-time").textContent = ` and takes about ${CONFIG.minutes[os].total} minutes`;
+}
+
+// --- tick off steps ---
+$$(".tick input").forEach(box => box.addEventListener("change", () => {
+  const step = box.closest(".steps > li");
+  step.classList.toggle("done", box.checked);
+  $(".n", step).textContent = box.checked ? "✓" : [...step.parentElement.children].indexOf(step) + 1;
+  $("span", box.parentElement).textContent = box.checked ? "Done" : "I've done this step";
+}));
+
+// --- copy buttons (if the browser blocks copying, select the text instead) ---
+$$(".copy").forEach(button => button.addEventListener("click", async () => {
+  const source = $("pre", button.parentElement) || $("[data-copy]", button.closest("tr"));
+  try { await navigator.clipboard.writeText(source.textContent); button.textContent = "Copied!"; }
+  catch { getSelection().selectAllChildren(source); button.textContent = "Selected"; }
+  setTimeout(() => { button.textContent = "Copy"; }, 1800);
+}));
+</script>
+</body>
+</html>

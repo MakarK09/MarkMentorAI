@@ -1,0 +1,2 @@
+# Windows needs its own line endings in .bat files; keep them exactly as saved.
+*.bat -text

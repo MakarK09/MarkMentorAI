@@ -1,0 +1,6 @@
+anthropic>=0.125,<1     # Claude API (1.x needs Python 3.10+)
+streamlit>=1.50          # the web user interface
+rank-bm25>=0.2.2         # keyword search used for retrieval
+pymupdf4llm==0.0.17      # PDF → Markdown converter (last release for Python 3.9)
+ollama>=0.6
+psycopg[binary,pool]>=3.2,<3.3   # shared online database (3.3 needs Python 3.10+)

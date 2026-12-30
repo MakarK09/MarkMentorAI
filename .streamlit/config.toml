@@ -1,0 +1,65 @@
+# Streamlit theme: the app's design tokens (colours and fonts).
+# ------------------------------------------------------------------
+# A light, modern palette. Green is reserved for the brand, navigation and
+# primary actions; gold is a sparing accent; the content area stays light.
+#
+#   BRAND      #124C3D forest green · #0B362D dark green (sidebar)
+#   ACCENT     #D9B23F warm gold    · #F7EBC2 soft gold
+#   SURFACES   #F7F9FA page         · #FFFFFF cards
+#   TEXT       #202C2A primary      · #64736F secondary
+#   STATUS     #21865B success · #D99A28 warning · #D9534F error · #258CCB info
+#
+# Contrast (WCAG 2.2 AA): primary text on white 14.6:1, secondary text 4.9:1,
+# white on forest green 9.6:1. Gold is never used for small text on white.
+# Results never rely on colour alone: every colour comes with a word or icon.
+# The extra CSS (cards, stepper, badges, focus rings, responsive rules) is in
+# src/views/theme.py.
+
+[theme]
+base = "light"
+primaryColor = "#124C3D"
+backgroundColor = "#F7F9FA"
+secondaryBackgroundColor = "#EEF2F1"
+textColor = "#202C2A"
+linkColor = "#124C3D"
+borderColor = "#E1E7E5"
+showWidgetBorder = true
+font = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+baseFontSize = 15
+baseRadius = "0.6rem"
+buttonRadius = "0.55rem"
+# Semantic colours (st.success / st.warning / st.error / st.info, :green[…]).
+greenColor = "#21865B"
+greenTextColor = "#176A47"
+greenBackgroundColor = "#E5F4EC"
+yellowColor = "#D99A28"
+yellowTextColor = "#8A5A0B"
+yellowBackgroundColor = "#FCF1DC"
+orangeColor = "#D99A28"
+orangeTextColor = "#8A5A0B"
+orangeBackgroundColor = "#FCF1DC"
+redColor = "#D9534F"
+redTextColor = "#A23A36"
+redBackgroundColor = "#FBE7E6"
+blueColor = "#258CCB"
+blueTextColor = "#1B6A9B"
+blueBackgroundColor = "#E5F1F9"
+chartCategoricalColors = ["#124C3D", "#D9B23F", "#258CCB", "#21865B", "#64736F"]
+chartSequentialColors = ["#EEF5F2", "#D5E7DF", "#B6D4C6", "#93BEAA", "#70A78E", "#4F9074", "#357A5D", "#22664B", "#175843", "#124C3D"]
+dataframeHeaderBackgroundColor = "#F3F6F5"
+
+[theme.sidebar]
+backgroundColor = "#0B362D"
+secondaryBackgroundColor = "#124C3D"
+textColor = "#E8F0ED"
+primaryColor = "#D9B23F"
+borderColor = "#1E5446"
+linkColor = "#F7EBC2"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
