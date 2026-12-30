@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  offline_landing/index.html: the download page for Business Marker.
+  docs/index.html: the download page for Business Marker.
   Plain HTML, CSS and JavaScript: double-click it to open, no server needed.
   To change links, dates, times or checksums, edit CONFIG just below.
 -->
@@ -17,12 +17,12 @@ const CONFIG = {
   version: "Latest version",
   released: "Updated December 2026",
   links: {
-    zip:     "https://github.com/MakarK09/Business-AI-tool/archive/refs/heads/main.zip",
-    tar:     "https://github.com/MakarK09/Business-AI-tool/archive/refs/heads/main.tar.gz",
-    repo:    "https://github.com/MakarK09/Business-AI-tool",
-    readme:  "https://github.com/MakarK09/Business-AI-tool#readme",
-    changes: "https://github.com/MakarK09/Business-AI-tool/commits/main",
-    issues:  "https://github.com/MakarK09/Business-AI-tool/issues",
+    zip:     "https://github.com/MakarK09/MarkMentorAI/archive/refs/heads/main.zip",
+    tar:     "https://github.com/MakarK09/MarkMentorAI/archive/refs/heads/main.tar.gz",
+    repo:    "https://github.com/MakarK09/MarkMentorAI",
+    readme:  "https://github.com/MakarK09/MarkMentorAI#readme",
+    changes: "https://github.com/MakarK09/MarkMentorAI/commits/main",
+    issues:  "https://github.com/MakarK09/MarkMentorAI/issues",
     ollamaMac:     "https://ollama.com/download/Ollama.dmg",
     ollamaWindows: "https://ollama.com/download/OllamaSetup.exe",
   },
@@ -231,7 +231,7 @@ footer span { margin-right: auto; }
 <main class="wrap" id="top">
   <div class="hero">
     <h1>Download Business Marker</h1>
-    <p class="lead">Get your Cambridge Business answers marked against real mark schemes, free, on your own computer.
+    <p class="lead">Get your Cambridge Business answers marked against the official mark schemes you add, free, on your own computer.
       Setup is a few simple steps with no coding<span id="hero-time"></span>.</p>
     <span class="version" id="version"></span>
     <p class="notice" id="phone" hidden>You seem to be on a phone or tablet. Business Marker needs a laptop or desktop computer, so open this page there.</p>
@@ -264,7 +264,7 @@ footer span { margin-right: auto; }
   <details id="all">
     <summary>All downloads and what your computer needs</summary>
     <div class="inside">
-      <p>Every system uses the same small download (about 4 MB). It contains a start file for each one.</p>
+      <p>Every system uses the same small download (under 1 MB). It contains a start file for each one.</p>
       <div class="matrix">
         <div><h3>Windows</h3><ul><li><a data-link="zip">ZIP file</a></li><li>Windows 10 or 11</li><li>8 GB of memory</li><li>15 GB of free space</li></ul></div>
         <div><h3>Mac</h3><ul><li><a data-link="zip">ZIP file</a></li><li>macOS 14 (Sonoma) or newer</li><li>8 GB of memory</li><li>10 GB of free space</li></ul></div>
@@ -310,7 +310,7 @@ footer span { margin-right: auto; }
           <p class="why">Already clicked the download button at the top? Then you have it, so skip this button.</p>
           <ol class="todo">
             <li>Open your <b>Downloads</b> folder.</li>
-            <li>Right-click <b>Business-AI-tool-main</b> and choose <b>Extract All</b>.</li>
+            <li>Right-click <b>MarkMentorAI-main</b> and choose <b>Extract All</b>.</li>
             <li>Click <b>Extract</b>. A new folder opens.</li>
           </ol>
           <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
@@ -319,10 +319,10 @@ footer span { margin-right: auto; }
           <div class="step-top"><span class="n">3</span><h3>Double-click the start file</h3><span class="time"></span></div>
           <p class="why">This sets everything up for you, then opens the app.</p>
           <ol class="todo">
-            <li>In the new folder, open <b>Business-AI-tool-main</b>.</li>
+            <li>In the new folder, open <b>MarkMentorAI-main</b>.</li>
             <li>Double-click <b>Start on Windows</b>.</li>
             <li>A window with text appears. That's normal. Leave it open and take a break while it downloads.</li>
-            <li>Business Marker opens in your web browser. Create an account and mark your first answer.</li>
+            <li>Business Marker opens in your web browser. Create an account, then <a href="#markschemes">add your mark schemes</a>.</li>
           </ol>
           <div class="tip"><strong>If Windows says “Windows protected your PC”</strong><br>Windows shows this for files it doesn't recognise. Click <b>More info</b>, then <b>Run anyway</b>. If you see “Open File - Security Warning”, click <b>Run</b>.</div>
           <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
@@ -331,8 +331,8 @@ footer span { margin-right: auto; }
       </ol>
       <div class="finish"><h3>Next time takes a few seconds</h3><p>Double-click <b>Start on Windows</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
       <details><summary>I'm comfortable with commands</summary><div class="inside"><p>With Git and Ollama installed, run this in PowerShell:</p>
-        <div class="cmd"><pre>git clone https://github.com/MakarK09/Business-AI-tool.git
-cd Business-AI-tool
+        <div class="cmd"><pre>git clone https://github.com/MakarK09/MarkMentorAI.git
+cd MarkMentorAI
 &amp; ".\Start on Windows.bat"</pre><button class="copy">Copy</button></div></div></details>
     </div>
 
@@ -358,7 +358,7 @@ cd Business-AI-tool
           <p class="why">Already clicked the download button at the top? Then you have it, so skip this button.</p>
           <ol class="todo">
             <li>Open your <b>Downloads</b> folder.</li>
-            <li>Look for a folder called <b>Business-AI-tool-main</b>. Safari often unzips it for you.</li>
+            <li>Look for a folder called <b>MarkMentorAI-main</b>. Safari often unzips it for you.</li>
             <li>If you only see a ZIP file, double-click it and the folder appears.</li>
           </ol>
           <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
@@ -367,7 +367,7 @@ cd Business-AI-tool
           <div class="step-top"><span class="n">3</span><h3>Try to open the start file</h3><span class="time"></span></div>
           <p class="why">Your Mac will block the file the first time. This is expected, and you'll allow it in the next step.</p>
           <ol class="todo">
-            <li>In your <b>Downloads</b> folder, double-click the <b>Business-AI-tool-main</b> folder to open it.</li>
+            <li>In your <b>Downloads</b> folder, double-click the <b>MarkMentorAI-main</b> folder to open it.</li>
             <li>Double-click the file called <b>Start on Mac</b>.</li>
             <li>A message says the file was not opened. Click <b>Done</b>. Don't click “Move to Trash”.</li>
           </ol>
@@ -375,7 +375,7 @@ cd Business-AI-tool
           <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
         </div>
         <figure>
-          <div class="window"><div class="bar"><i></i><i></i><i></i><span>Business-AI-tool-main</span></div>
+          <div class="window"><div class="bar"><i></i><i></i><i></i><span>MarkMentorAI-main</span></div>
             <ul><li>curicullum</li><li>src</li><li>README</li><li class="pick">Start on Mac<em>Double-click this</em></li></ul></div>
           <div class="window dialog"><b>“Start on Mac.command” Not Opened</b>
             <p>Apple could not verify that this file is free of malware.</p>
@@ -412,7 +412,7 @@ cd Business-AI-tool
             <li>If your Mac asks to let “Terminal” use your Downloads folder, click <b>Allow</b>. Terminal is the window with text.</li>
             <li>Leave the window open and take a break. It's downloading the AI.</li>
             <li>When it's ready, Business Marker opens in your web browser.</li>
-            <li>Click <b>Get started, free</b> and create your account.</li>
+            <li>Click <b>Get started, free</b> and create your account. Then <a href="#markschemes">add your mark schemes</a>.</li>
           </ol>
           <p class="why">Keep the window with text open while you use the app. Closing it stops the app.</p>
           <label class="tick"><input type="checkbox"><span>I've done this step</span></label>
@@ -430,8 +430,8 @@ Keep this window open while you use the app.
       </ol>
       <div class="finish"><h3>Next time takes a few seconds</h3><p>Double-click <b>Start on Mac</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
       <details><summary>I'm comfortable with commands</summary><div class="inside"><p>With Git and Ollama installed, run this in Terminal:</p>
-        <div class="cmd"><pre>git clone https://github.com/MakarK09/Business-AI-tool.git
-cd Business-AI-tool
+        <div class="cmd"><pre>git clone https://github.com/MakarK09/MarkMentorAI.git
+cd MarkMentorAI
 "./Start on Mac.command"</pre><button class="copy">Copy</button></div></div></details>
     </div>
 
@@ -462,10 +462,10 @@ cd Business-AI-tool
           <div class="step-top"><span class="n">3</span><h3>Run the start file</h3><span class="time"></span></div>
           <p class="why">This sets everything up for you, then opens the app.</p>
           <ol class="todo">
-            <li>Open the <b>Business-AI-tool-main</b> folder.</li>
+            <li>Open the <b>MarkMentorAI-main</b> folder.</li>
             <li>Right-click <b>Start on Linux.sh</b> and choose <b>Run as a Program</b>.</li>
             <li>A window with text appears. Leave it open while it downloads.</li>
-            <li>Business Marker opens in your web browser. Create an account and mark your first answer.</li>
+            <li>Business Marker opens in your web browser. Create an account, then <a href="#markschemes">add your mark schemes</a>.</li>
           </ol>
           <div class="tip"><strong>If you don't see “Run as a Program”</strong><br>Right-click an empty part of the folder and choose <b>Open in Terminal</b>. Then paste this and press <kbd>Enter</kbd>:
             <div class="cmd"><pre>bash "Start on Linux.sh"</pre><button class="copy">Copy</button></div></div>
@@ -475,17 +475,29 @@ cd Business-AI-tool
       </ol>
       <div class="finish"><h3>Next time takes a few seconds</h3><p>Run <b>Start on Linux.sh</b> again whenever you want to use the app. To stop it, close the window with text.</p></div>
     </div>
+
+    <div class="finish" id="markschemes"><h3>Last step: add your mark schemes</h3>
+      <p>Exam papers belong to Cambridge, so they aren't included in the download. Business Marker can't mark an answer until you add the mark scheme for that paper. You only add each one once.</p>
+      <ol class="todo">
+        <li>Get the mark scheme PDF for your paper from your teacher or from Cambridge's website. Keep its name, for example <b>9609_s26_ms_11.pdf</b>.</li>
+        <li>In Business Marker, click <b>Add &amp; manage content</b> in the menu, then <b>Add new content</b>.</li>
+        <li>Drop the PDF in. Choose <b>Grade 12</b> for papers 1 and 2, or <b>Grade 13</b> for papers 3 and 4.</li>
+        <li>Check that the type says <b>Mark schemes</b>, then click <b>Add 1 file</b>.</li>
+        <li>Click <b>Mark an answer</b> and try it.</li>
+      </ol>
+      <p style="margin-top:.8rem">For better feedback, add the question paper too (<b>9609_s26_qp_11.pdf</b>, type <b>Past papers</b>).</p></div>
   </section>
 
   <section id="help">
     <h2>Questions and problems</h2>
     <div class="faq">
+      <details><summary>It says there are no mark schemes</summary><div class="inside"><p>The download doesn't include any. <a href="#markschemes">Add the mark scheme for your paper</a> first.</p></div></details>
       <details><summary>What is the window with text?</summary><div class="inside"><p>It's called a terminal. It shows what your computer is doing while Business Marker sets up and runs. You don't need to type anything in it. Keep it open while you use the app.</p></div></details>
       <details><summary>It looks stuck. Is it broken?</summary><div class="inside"><p>Probably not. The AI model is about 2.5 GB, so it can take a while, especially on slow internet. If it says STOPPED, read the line next to it: it tells you what to do. Double-clicking the start file again is always safe.</p></div></details>
       <details><summary>The app didn't open in my browser</summary><div class="inside"><p>If the window with text says the app is ready, open your browser and go to <a href="http://localhost:8501">localhost:8501</a>. That address only works on your own computer while the app is running.</p></div></details>
       <details><summary>Marking is slow. Is that normal?</summary><div class="inside"><p>Yes. Your own computer does the work, so one answer can take a few minutes on a laptop. Closing other apps helps.</p></div></details>
       <details><summary>Do I need internet or have to pay?</summary><div class="inside"><p>It's free. You need internet for the setup. After that, marking works offline.</p></div></details>
-      <details><summary>How do I remove it?</summary><div class="inside"><p>Delete the Business-AI-tool-main folder. This also deletes your account and marked answers. Then uninstall Ollama like any other app.</p></div></details>
+      <details><summary>How do I remove it?</summary><div class="inside"><p>Delete the MarkMentorAI-main folder. This also deletes your account and marked answers. Then uninstall Ollama like any other app.</p></div></details>
       <details><summary>I'm still stuck</summary><div class="inside"><p>Copy the text from the window, then <a data-link="issues">report the problem on GitHub</a> (you need a free GitHub account). Check for personal details first, because reports can be public.</p></div></details>
     </div>
   </section>
@@ -497,7 +509,7 @@ cd Business-AI-tool
       <div><dt>Read a full-mark answer</dt><dd>A suggested answer built from the mark scheme's own content.</dd></div>
       <div><dt>Find your weakest skill</dt><dd>Knowledge, Application, Analysis and Evaluation (AO1 to AO4) are scored separately.</dd></div>
       <div><dt>Track your progress</dt><dd>Your scores over time and the topics that keep coming up.</dd></div>
-      <div><dt>Learn key terms</dt><dd>Business vocabulary flashcards are built in.</dd></div>
+      <div><dt>Learn key terms</dt><dd>Business vocabulary flashcards are made from the mark schemes you add.</dd></div>
       <div><dt>Keep your work private</dt><dd>By default, your answers and account stay on your computer.</dd></div>
     </dl>
   </section>
@@ -537,7 +549,7 @@ for (const os in NAMES) {
 $$("[data-picture]").forEach(fig => {
   const file = fig.dataset.picture;
   fig.innerHTML = `
-    <div class="window"><div class="bar"><i></i><i></i><i></i><span>Business-AI-tool-main</span></div>
+    <div class="window"><div class="bar"><i></i><i></i><i></i><span>MarkMentorAI-main</span></div>
       <ul><li>curicullum</li><li>src</li><li>README</li><li class="pick">${file}<em>Open this one</em></li></ul></div>
     <div class="window"><div class="bar"><i></i><i></i><i></i><span>The window with text</span></div>
       <pre>BUSINESS MARKER

@@ -8,6 +8,10 @@ Students paste an exam answer, say which **exam board** and **grade** it's for, 
 
 Marks come **only** from the mark schemes and examiner reports in `curicullum/`. If no matching mark scheme is found, the app says so. It never guesses a mark.
 
+> **Download it:** https://makark09.github.io/MarkMentorAI/ has step-by-step instructions for Windows, Mac and Linux.
+>
+> **No exam material is included.** Past papers, mark schemes and textbooks belong to their publishers, so `curicullum/` starts empty. Add your own PDFs first (see *Add content*).
+
 ## How it works: RAG + OKF
 
 ```
@@ -110,7 +114,7 @@ types: past_papers · case_study · mark_schemes · examiner_reports · specific
 1. Put the PDF in the right folder and keep the exam board's file name (for Cambridge: `9609_s26_ms_11`, `9609_s26_qp_11`, `9609_s26_er`). Matching names are how a mark scheme is linked to its question paper.
 2. In the app, open **Add content**, then press **Convert new PDFs** and **Refresh library**. You can also run `.venv/bin/python src/convert_pdfs_to_markdown.py` from the terminal.
 
-**Paper 3 case studies (grade 13).** Paper 3's case study is a separate insert in `case_study/`, while its questions are in `past_papers/`. The two are paired only when everything except the code matches: `past_papers/9609_s26_qp_31` ↔ `case_study/9609_s26_in_31` (same syllabus, session, year, paper and variant). Another variant (`in_32`), year (`s25`) or session (`w26`) never matches. Papers 1, 2 and 4 carry their case inside the question paper. If a paper 3 question paper or insert is missing, the app says so instead of borrowing another one. Check the rule with `.venv/bin/python -m unittest discover tests -v`.
+**Paper 3 case studies (grade 13).** Paper 3's case study is a separate insert in `case_study/`, while its questions are in `past_papers/`. The two are paired only when everything except the code matches: `past_papers/9609_s26_qp_31` ↔ `case_study/9609_s26_in_31` (same syllabus, session, year, paper and variant). Another variant (`in_32`), year (`s25`) or session (`w26`) never matches. Papers 1, 2 and 4 carry their case inside the question paper. If a paper 3 question paper or insert is missing, the app says so instead of borrowing another one.
 
 Higher grades automatically see everything in lower grades. Mark schemes belong in the grade of the students who sit that paper. For example, AS papers 1 and 2 go in grade 12, so grade-12 students can be marked on them.
 

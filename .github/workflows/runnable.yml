@@ -1,0 +1,17 @@
+# Runs once: marks the Mac and Linux start files as runnable, so a double-click works.
+name: Make start files runnable
+on:
+  push:
+    paths: [.github/workflows/runnable.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git update-index --chmod=+x "Start on Mac.command" "Start on Linux.sh"
+          git diff --cached --quiet || (git commit -m "Make the Mac and Linux start files runnable" && git push)
